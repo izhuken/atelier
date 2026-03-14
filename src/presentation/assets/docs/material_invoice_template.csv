@@ -1,0 +1,16 @@
+;;;;;;
+;Накладная;{{ invoice_label }};;;;
+;;;;;;
+;{% if sender_person %}Отправитель:{% endif %};{% if sender_person %}{{ sender_person }}{% endif %};;;;
+;{% if recipient_person %}Получатель:{% endif %};{% if recipient_person %}{{ recipient_person }}{% endif %};;;;
+;;;;;;
+;№;Наименование;;;Единица измерения;Количество
+{% for item in items %};{{ item.count }};{{ item.name }};;;{{ item.measurement }};{{ item.quantity }}
+{% endfor %};;;;;;
+;;;;;;
+{% if sender_person %};Сдал:;{{ sender_person }};Подпись;___________;;
+;;Ф.И.О.;;;;
+{% endif %};;;;;;
+{% if recipient_person %};Принял:;{{ recipient_person }};Подпись;___________;;
+;;Ф.И.О.;;;;
+{% endif %};;;;;;
